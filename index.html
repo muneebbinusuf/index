@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>NIT Srinagar Intranet Portal</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+<style>
+  /* RESET */
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+  }
+
+  body {
+    background: #f9fafb;
+    color: #1f2937;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* TOPBAR */
+  .topbar {
+    background: #111827;
+    color: #9ca3af;
+    padding: 8px 2.5rem;
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.85rem;
+    letter-spacing: 0.05em;
+    font-weight: 500;
+  }
+  .topbar i {
+    margin-right: 6px;
+    color: #3b82f6;
+  }
+
+  /* HEADER - sticky */
+  .header {
+    background: #fff;
+    padding: 1.25rem 2.5rem;
+    border-bottom: 1px solid #e5e7eb;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+  }
+  /* LOGO with icon & hover effect */
+  .logo {
+    font-family: 'Inter', sans-serif;
+    font-weight: 900;
+    font-size: 1.75rem;
+    color: #2563eb;
+    letter-spacing: 3px;
+    user-select: none;
+    cursor: default;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: color 0.3s ease;
+  }
+  .logo i {
+    color: #1d4ed8;
+    font-size: 2rem;
+  }
+  .logo:hover,
+  .logo:focus {
+    color: #1e40af;
+  }
+
+  /* NAVIGATION */
+  .nav {
+    display: flex;
+    gap: 2rem;
+  }
+  .nav a {
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 1rem;
+    color: #374151;
+    position: relative;
+    padding-bottom: 0.25rem;
+    transition: color 0.4s ease;
+  }
+  .nav a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 0%;
+    height: 2px;
+    background: #2563eb;
+    transition: width 0.3s ease;
+    border-radius: 2px;
+  }
+  .nav a:hover,
+  .nav a:focus {
+    color: #2563eb;
+  }
+  .nav a:hover::after,
+  .nav a:focus::after {
+    width: 100%;
+  }
+
+  /* HERO */
+  .hero {
+    text-align: center;
+    padding: 4rem 1rem 2rem;
+    background: linear-gradient(135deg, #2563eb 0%, #3b82f6 100%);
+    color: #f3f4f6;
+    border-radius: 0 0 48px 48px;
+    box-shadow: 0 12px 30px rgb(59 130 246 / 0.3);
+  }
+  .hero h1 {
+    font-size: 2.5rem;
+    margin-bottom: 0.35rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+  }
+  .hero p {
+    font-size: 1.2rem;
+    color: #e0e7ff;
+    font-weight: 500;
+  }
+
+  /* CARDS */
+  .cards {
+    max-width: 1200px;
+    margin: 2.5rem auto 3rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 2rem;
+    padding: 0 2rem;
+  }
+  .card {
+    position: relative;
+    border-radius: 1rem;
+    overflow: hidden;
+    box-shadow: 0 5px 20px rgb(0 0 0 / 0.07);
+    cursor: pointer;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    background: #fff;
+    outline-offset: 3px;
+  }
+  .card:hover,
+  .card:focus-within {
+    transform: translateY(-8px);
+    box-shadow: 0 18px 40px rgb(0 0 0 / 0.15);
+    z-index: 5;
+    outline: none;
+  }
+  /* Zoom effect on images */
+  .card img {
+    width: 100%;
+    height: 140px;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.5s ease;
+  }
+  .card:hover img,
+  .card:focus-within img {
+    transform: scale(1.05);
+  }
+  .card span {
+    position: absolute;
+    bottom: 1rem;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(37, 99, 235, 0.85);
+    color: #fafafa;
+    font-weight: 700;
+    font-size: 1.1rem;
+    padding: 0.8rem 1.3rem;
+    border-radius: 9999px;
+    box-shadow: 0 4px 15px rgb(37 99 235 / 0.7);
+    user-select: none;
+  }
+
+  /* FEATURES */
+  .features {
+    background: #111827;
+    color: #cbd5e1;
+    max-width: 1150px;
+    margin: auto;
+    padding: 3rem 2rem 4rem;
+    border-radius: 1rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1.8rem;
+  }
+  .feature-box {
+    background: #1f2937;
+    padding: 1.75rem 1.5rem;
+    border-radius: 1rem;
+    text-align: center;
+    box-shadow: 0 5px 20px rgb(0 0 0 / 0.15);
+    transition: transform 0.3s ease, background 0.3s ease;
+    cursor: pointer;
+    outline-offset: 3px;
+  }
+  .feature-box:hover,
+  .feature-box:focus-within {
+    background: #2563eb;
+    color: white;
+    transform: translateY(-8px);
+    box-shadow: 0 20px 50px rgb(37 99 235 / 0.5);
+    outline: none;
+  }
+  .f-icon {
+    font-size: 2.2rem;
+    margin-bottom: 1rem;
+    color: #3b82f6;
+    transition: color 0.3s ease;
+  }
+  .feature-box:hover .f-icon,
+  .feature-box:focus-within .f-icon {
+    color: #dbeafe;
+  }
+  .feature-box h4 {
+    font-size: 1.25rem;
+    margin-bottom: 0.4rem;
+    font-weight: 700;
+  }
+  .feature-box p {
+    font-size: 0.9rem;
+    margin-bottom: 0.75rem;
+    color: #d1d5db;
+    line-height: 1.3;
+  }
+  .feature-box a {
+    font-weight: 600;
+    color: #93c5fd;
+    text-decoration: none;
+    font-size: 0.9rem;
+    transition: color 0.3s ease;
+  }
+  .feature-box a:hover,
+  .feature-box a:focus {
+    color: #e0e7ff;
+    text-decoration: underline;
+    outline: none;
+  }
+
+  /* TEXT SECTION */
+  .text {
+    text-align: center;
+    padding: 3rem 2rem 4rem;
+    max-width: 700px;
+    margin: 0 auto 3rem;
+    color: #4b5563;
+    user-select: none;
+  }
+  .text h3 {
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 0.75rem;
+    color: #2563eb;
+  }
+  .text p {
+    font-size: 1.1rem;
+    font-weight: 500;
+    line-height: 1.5;
+  }
+
+  /* FOOTER with lighter text */
+  .footer {
+    background: #111827;
+    color: #94a3b8;
+    max-width: 1250px;
+    margin: 0 auto;
+    padding: 3rem 2rem 1.5rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 2.5rem;
+    border-radius: 1rem 1rem 0 0;
+  }
+  .footer h4 {
+    color: #f9fafb;
+    margin-bottom: 0.8rem;
+    font-weight: 700;
+  }
+  .footer p {
+    font-size: 0.9rem;
+    color: #a0aec0;
+    line-height: 1.4;
+  }
+  .footer a {
+    font-size: 0.9rem;
+    color: #a0aec0;
+    text-decoration: none;
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+    transition: color 0.3s ease;
+  }
+  .footer a:hover,
+  .footer a:focus {
+    color: #2563eb;
+  }
+  .footer i {
+    margin-right: 8px;
+    color: #2563eb;
+  }
+
+  /* COPYRIGHT */
+  .copy {
+    background: #0f172a;
+    color: #64748b;
+    text-align: center;
+    font-size: 0.9rem;
+    padding: 1rem 1rem;
+    border-top: 1px solid #1e293b;
+    user-select: none;
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    .nav {
+      display: none; /* add mobile menu later if needed */
+    }
+    .cards {
+      padding: 0 1rem;
+      gap: 1.5rem;
+    }
+    .features {
+      padding: 2rem 1rem 3rem;
+      gap: 1.5rem;
+    }
+    .text {
+      padding: 2.5rem 1rem 3rem;
+    }
+    .footer {
+      padding: 2rem 1rem 1.5rem;
+    }
+  }
+</style>
+</head>
+
+<body>
+
+  <div class="topbar" role="banner">
+    <div><i class="fa-solid fa-globe"></i> MUNEEB'S WORKSPACE</div>
+    <div><i class="fa-solid fa-headset"></i> Support</div>
+  </div>
+
+  <header class="header" role="header">
+  <div class="logo" aria-label="CSC, NIT Srinagar Portal" style="display: flex; align-items: center; gap: 0.5rem; cursor: default;">
+  <img src="https://raw.githubusercontent.com/muneebbinusuf/nit-srinagar-logo/main/NIT.cee97f0f7cc69e565451.jpg" alt="CSC, NIT Srinagar Logo" style="height: 40px; object-fit: contain;" />
+  <span style="font-weight: 900; font-size: 1.75rem; color: #2563eb; user-select: none;">CSC, NIT Srinagar</span>
+</div>
+    <nav class="nav" role="navigation" aria-label="Primary Navigation">
+      <!-- MODIFY NAVIGATION LINKS HERE -->
+      <a href="#" tabindex="0">Home</a> <!-- Replace '#' with your URL -->
+      <a href="https://admin.google.com/?utm_source=app_launcher&rapt=AEjHL4O2h_RLrSuKrasptZVGXnF2z2mlrG6emXAZ3XKSCt_YQMmBjNFAN3_g2jVJ0W55hLqy3uPtaDvPjNBmV_boFLRaO30Os7Ji9-HtC8U65c9gZpE_5lw" tabindex="0">Google Admin</a> <!-- Replace '#' with your URL -->
+      <a href="https://eoffice.nitsri.ac.in/" tabindex="0">E-Office</a> <!-- Replace '#' with your URL -->
+      <a href="https://nitsri.ac.in/CPanel/CPWelcome.aspx" tabindex="0">Web Uploads</a> <!-- Replace '#' with your URL -->
+      <a href="52.172.206.21:4489" tabindex="0">Partav Uploads</a> <!-- Replace '#' with your URL -->
+      <a href="https://nitsri.samarth.ac.in/index.php/dashboard" tabindex="0">E-Samarth</a> <!-- Replace '#' with your URL -->
+</nav>
+  </header>
+
+  <section class="hero" role="region" aria-label="Welcome Section">
+    <h1>Welcome to MUNEEB'S WORKSPACE</h1>
+    <p>Select your module to continue</p>
+  </section>
+
+  <main>
+    <section class="cards" aria-label="Portal Modules">
+      <!-- MODIFY MODULE LINKS IN CARD CLICK HANDLERS -->
+     <article tabindex="0" class="card" role="link"
+        onclick="location.href='https://docs.google.com/spreadsheets/d/10QP5Q4YZpLnZ2t-AUi5ZZwqAdmJtQV2gbCMKWxhsYDU/edit?gid=1554026901#gid=1554026901';" 
+        onkeypress="if(event.key==='Enter'){location.href='https://docs.google.com/spreadsheets/d/10QP5Q4YZpLnZ2t-AUi5ZZwqAdmJtQV2gbCMKWxhsYDU/edit?gid=1554026901#gid=1554026901';}">
+        <img src="https://picsum.photos/400/200?2" alt="Visual representation of News" />
+        <span>Dispatch Register</span>
+      </article>
+
+      <article tabindex="0" class="card" role="link"
+        onclick="location.href='https://docs.google.com/spreadsheets/d/13ZuQLlC08IYza0nZsfwCG4iDmpcviW2dIFZX8eSACR8/edit?gid=0#gid=0';" 
+        onkeypress="if(event.key==='Enter'){location.href='https://docs.google.com/spreadsheets/d/13ZuQLlC08IYza0nZsfwCG4iDmpcviW2dIFZX8eSACR8/edit?gid=0#gid=0';}">
+        <img src="https://picsum.photos/400/200?2" alt="Visual representation of News" />
+        <span>Imprest Register</span>
+      </article>
+
+    <article tabindex="0" class="card" role="link"
+        onclick="location.href='https://docs.google.com/spreadsheets/d/1bpG0blKIQNE0snpFarSihjOkhGXGpasIfGYKKoyLMOk/edit?gid=235729152#gid=235729152';" 
+        onkeypress="if(event.key==='Enter'){location.href='https://docs.google.com/spreadsheets/d/1bpG0blKIQNE0snpFarSihjOkhGXGpasIfGYKKoyLMOk/edit?gid=235729152#gid=235729152';}">
+        <img src="https://picsum.photos/400/200?4" alt="Visual representation of Administration" />
+        <span>Smart Inventory Management</span>
+      </article>
+
+      <article tabindex="0" class="card" role="link"
+        onclick="location.href='https://docs.google.com/spreadsheets/d/1iTbMS8DbMRCRLbu6qNf_jgSPZtEgtw8Rx65ZtY3SooU/edit?gid=0#gid=0';" 
+        onkeypress="if(event.key==='Enter'){location.href='https://docs.google.com/spreadsheets/d/1iTbMS8DbMRCRLbu6qNf_jgSPZtEgtw8Rx65ZtY3SooU/edit?gid=0#gid=0';}">
+        <img src="https://picsum.photos/400/200?4" alt="Visual representation of Administration" />
+        <span>Auto Email Generator</span>
+      </article>
+
+      <article tabindex="0" class="card" role="link"
+        onclick="location.href='https://docs.google.com/document/d/1ZrvrVJQ_uYrZkAvxYAwyFNbWBfNi7Z9daZXPMPlfFgA/edit?tab=t.0';" 
+        onkeypress="if(event.key==='Enter'){location.href='https://docs.google.com/document/d/1ZrvrVJQ_uYrZkAvxYAwyFNbWBfNi7Z9daZXPMPlfFgA/edit?tab=t.0';}">
+        <img src="https://picsum.photos/400/200?5" alt="Visual representation of Academics" />
+        <span>Attendance</span>
+      </article>
+
+      <article tabindex="0" class="card" role="link"
+        onclick="location.href='https://drive.google.com/drive/folders/1SCLOm4GL0aoJ7w8DRlYL_XwZYNyv4fth';" 
+        onkeypress="if(event.key==='Enter'){location.href='https://drive.google.com/drive/folders/1SCLOm4GL0aoJ7w8DRlYL_XwZYNyv4fth';}">
+        <img src="https://picsum.photos/400/200?6" alt="Visual representation of Accounts" />
+        <span>Mess/Diem</span>
+      </article>
+
+      <article tabindex="0" class="card" role="link"
+        onclick="location.href='#';" 
+        onkeypress="if(event.key==='Enter'){location.href='#';}">
+        <img src="https://picsum.photos/400/200?7" alt="Visual representation of Personnel" />
+        <span>Chrome</span>
+      </article>
+
+      <article tabindex="0" class="card" role="link"
+        onclick="location.href='https://mail.google.com/mail/u/0/#inbox';" 
+        onkeypress="if(event.key==='Enter'){location.href='https://mail.google.com/mail/u/0/#inbox';}">
+        <img src="https://picsum.photos/400/200?8" alt="Visual representation of Hostel" />
+        <span>Gmail</span>
+      </article>
+    </section>
+
+    <section class="features" aria-label="Additional Features">
+      <!-- MODIFY FEATURE BOX LINKS BELOW -->
+      <div tabindex="0" class="feature-box" role="link"
+        onclick="location.href='#';"
+        onkeypress="if(event.key==='Enter'){location.href='#';}">
+        <div class="f-icon"><i class="fa-solid fa-calendar-days"></i></div>
+        <h4>Holiday List</h4>
+        <p>Official institute holidays</p>
+        <a href="#" tabindex="0">View Details →</a> <!-- Replace '#' with your URL -->
+      </div>
+
+      <div tabindex="0" class="feature-box" role="link"
+        onclick="location.href='#';"
+        onkeypress="if(event.key==='Enter'){location.href='#';}">
+        <div class="f-icon"><i class="fa-solid fa-book"></i></div>
+        <h4>Academic Calendar</h4>
+        <p>Important academic dates</p>
+        <a href="#" tabindex="0">Open Calendar →</a> <!-- Replace '#' with your URL -->
+      </div>
+
+      <div tabindex="0" class="feature-box" role="link"
+        onclick="location.href='#';"
+        onkeypress="if(event.key==='Enter'){location.href='#';}">
+        <div class="f-icon"><i class="fa-solid fa-hospital"></i></div>
+        <h4>Hospitals</h4>
+        <p>Empanelled medical centers</p>
+        <a href="#" tabindex="0">Check List →</a> <!-- Replace '#' with your URL -->
+      </div>
+
+      <div tabindex="0" class="feature-box" role="link"
+        onclick="location.href='#';"
+        onkeypress="if(event.key==='Enter'){location.href='#';}">
+        <div class="f-icon"><i class="fa-solid fa-stethoscope"></i></div>
+        <h4>Medical Unit</h4>
+        <p>Campus health services</p>
+        <a href="#" tabindex="0">Visit →</a> <!-- Replace '#' with your URL -->
+      </div>
+    </section>
+
+    <section class="text" aria-label="Portal Tagline & Mission">
+      <h3>Improving Lives Through Learning</h3>
+      <p>Empowering education through digital infrastructure at NIT Srinagar.</p>
+    </section>
+  </main>
+
+  <footer class="footer" role="contentinfo" aria-label="Site Footer">
+    <div>
+      <h4>Computer Services Center, NIT Srinagar</h4>
+      <p>Premier institute focused on excellence in education and research.</p>
+    </div>
+
+    <div>
+      <h4>Quick Links</h4>
+      <!-- MODIFY FOOTER LINKS HERE -->
+      <a href="https://drive.google.com/drive/my-drive"><i class="fa-solid fa-angle-right"></i>Google Drive</a>          <!-- Replace '#' with your URL -->
+      <a href="https://calendar.google.com/calendar/u/0/r?pli=1"><i class="fa-solid fa-angle-right"></i>Google Calendar </a> <!-- Replace '#' with your URL -->
+      <a href="https://docs.google.com/spreadsheets/u/0/?tgif=c"><i class="fa-solid fa-angle-right"></i>Google Sheets</a> <!-- Replace '#' with your URL -->
+      <a href="https://docs.google.com/document/u/0/?tgif=c"><i class="fa-solid fa-angle-right"></i>Google Docs</a>      <!-- Replace '#' with your URL -->
+      <a href="https://docs.google.com/forms/u/0/?tgif=d"><i class="fa-solid fa-angle-right"></i>Google Forms</a>        <!-- Replace '#' with your URL -->
+      <a href="https://sites.google.com/u/0/?authuser=0&tgif=d"><i class="fa-solid fa-angle-right"></i>Google Sites</a>          <!-- Replace '#' with your URL -->
+    </div>
+
+    <div>
+      <h4>Services</h4>
+      <a href="#"><i class="fa-solid fa-angle-right"></i>File Tracking</a>  <!-- Replace '#' with your URL -->
+      <a href="#"><i class="fa-solid fa-angle-right"></i>Orders</a>         <!-- Replace '#' with your URL -->
+      <a href="#"><i class="fa-solid fa-angle-right"></i>Research</a>       <!-- Replace '#' with your URL -->
+    </div>
+
+    <div>
+      <h4>Contact</h4>
+      <p><i class="fa-solid fa-location-dot"></i> Srinagar, J&K,190006</p>
+      <p><i class="fa-solid fa-clock"></i> Mon–Fri: 9AM–5PM</p>
+      <p><i class="fa-solid fa-phone"></i> +91-8825032346</p>
+    </div>
+  </footer>
+
+  <div class="copy">
+    © 2026 CSC NIT Srinagar | CSC Office Portal
+  </div>
+
+</body>
+</html>
